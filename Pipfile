@@ -1,0 +1,39 @@
+[[source]]
+url = "https://pypi.org/simple"
+verify_ssl = true
+name = "pypi"
+
+[scripts]
+main = "uvicorn src.main:app --reload"
+format = "ruff format"
+type-check="mypy"
+test = "pytest"
+coverage = "pytest --cov=src --cov-branch --cov-report=html --cov-report=term --cov-report=term-missing"
+
+[packages]
+pydantic = "*"
+gitpython = "*"
+python-dotenv = "*"
+typer = "*"
+boto3 = "*"
+sqlalchemy = "*"
+psycopg2-binary = "*"
+pandas = "*"
+python-multipart = "*"
+fastapi = "*"
+uvicorn = {extras = ["standard"], version = "*"}
+python-jose = {extras = ["cryptography"], version = "*"}
+passlib = {extras = ["bcrypt"], version = "*"}
+openpyxl = "*"
+
+[dev-packages]
+pytest = "*"
+pytest-cov = "*"
+ruff = "*"
+mypy = "*"
+boto3-stubs = "*"
+types-boto3 = {extras = ["dynamodb"], version = "*"}
+
+[requires]
+python_version = "3.13"
+python_full_version = "3.13.2"
